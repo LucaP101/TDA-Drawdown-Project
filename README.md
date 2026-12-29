@@ -23,12 +23,12 @@ The Vietoris-Rips method turns the distance matrix into a picture of the cloudâ€
 
 One kind of features are tracked: Clusters, which are groups of days that are connected to each other. I check persistence by tracking at which epsilon value a point is born, and dies, which then can be visualized with the Persistence diagram. These diagrams are what I compare from window to window in the next step.
 
-![Vietoris Rips](/Figures/vietoris_rips.gif)
+![Vietoris Rips](/Figures/vietoris_rips.gif){fig-align="center"}
 #### Fig. 3 GIF of Vietoris-Rips point cloud as e increases
 
 The Persistence diagram is a way to interpret what vietoris rips spits out. This helps so you are able to visualize the birth and death of each type of homology group (H_0: Connected componentsâ€¦) in the windows of log returns that I put through the Vietoris Rips filtration.
 
-![Persistence Diagrams visual](/Figures/) <--- NEEED THIS!!!!! 
+![Persistence Diagrams visual](/Figures/){fig-align="center"} <--- NEEED THIS!!!!! 
 #### Fig. 4: Persistence Diagrams visual
 
 Now, to quantify how market topology shifts over time, I use the Wasserstein Distance. This measures how much you'd have to move the points on one diagram, to turn it into the other, and how much it costs to do so. Every day there is a Wasserstein Distance Value, which is my signal. 
@@ -41,14 +41,14 @@ After the two signals I'm analyzing are established, and a way to identify when 
 
 Moving into comparison of the TDA signal to volatility, this is done by utilizing Spearman correlation.The Spearman correlation measures how two things move in the same order, without caring about the actual numerical values of the data. If my TDA signal is directly correlated to volatility it will be a positive 1, meaning if one goes up the other does, and vice versa.
 
-![Main Plots](/Figures/plots.png)
+![Main Plots](/Figures/plots.png){fig-align="center"}
 #### Fig. 5: Graph 1 - S&P 500 (^GSPC) vs. Wasserstein Distance Values, Threshold, Events plotted. Graph 2 - S&P 500 20 Day Rolling Volatility, Threshold, Events plotted.
 
 Graph #1 (Top) plots the Wasserstein Distance values against the S&P 500, with the Threshold Values, and events as highlighted portions. The events have a lighter highlight before them, showing the 30 day crash catch net. 
 
 In Graph #2 (Bottom), it holds the 20 day rolling volatility of the S&P 500, with the Threshold values, and also with the events. I believe these visually give a good representation of how the market moves, compared to when the signals move. Though, to truly analyze the results, we have to look at the Evaluation table results.
 
-![Eval Tables](/Figures/Eval_table.png)
+![Eval Tables](/Figures/Eval_table.png){fig-align="center"}
 #### Fig. 6: Evaluation Results Table for IS and OOS
 
 This provides accurate, numerical values to show the results of each signal, and how well they did compared to each other. For the in-sample events, each feature had similar results, though, volatility missed the second part of 2008 GFC was the biggest standout.
@@ -57,14 +57,14 @@ Moving down to out-of-sample results, the biggest standout, as mentioned before,
 
 Now, the biggest question, is TDA just a fancy way to produce the same results as volatility? To answer this question, I use the Spearman Correlation to show the relation between the Wasserstein Distance Values compared to the rolling volatility.
 
-![Spearman results](/Figures/Searman-Fig7.png)
+![Spearman results](/Figures/Searman-Fig7.png){fig-align="center"}
 #### Fig. 7: Spearman correlation results
 
 As stated before, for the spearmen Correlation, the closer the number is to 1, the stronger the relationship between the two are. Meaning, as the value approaches 0.5, a moderate positive monotonic relationship between two variables. Both TDA Vs. Volatility and TDA vs. Volatility Change approaches 0.5, meaning there is a moderate positive relationship between the two. 
 
 So detection and timing were similar, but TDA had more false alerts.
 
-![Combined numbers](/Figures/Combined_table.png)
+![Combined numbers](/Figures/Combined_table.png){fig-align="center"}
 #### Fig. 8: Combined Totals table
 
 ## Discussion
