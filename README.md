@@ -28,7 +28,7 @@ One kind of features are tracked: Clusters, which are groups of days that are co
 
 The Persistence diagram is a way to interpret what vietoris rips spits out. This helps so you are able to visualize the birth and death of each type of homology group (H_0: Connected components…) in the windows of log returns that I put through the Vietoris Rips filtration.
 
-![Persistence Diagrams visual](/Figures/)<--- NEEED THIS!!!!! 
+![Persistence Diagrams visual](/Figures/Persistance-Diagram-Visual.png)
 #### Fig. 4: Persistence Diagrams visual
 
 Now, to quantify how market topology shifts over time, I use the Wasserstein Distance. This measures how much you'd have to move the points on one diagram, to turn it into the other, and how much it costs to do so. Every day there is a Wasserstein Distance Value, which is my signal. 
