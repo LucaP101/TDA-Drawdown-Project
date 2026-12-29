@@ -1,17 +1,20 @@
 # TDA Drawdown Project
 #### View Code -> [Final Code](TDA_Crash_det_V6.ipynb)
 
+## Intro 
+
 It's 2006. You're 27, eating dinner at Gio's Italian Restaurant after another long Thursday at work. As a plumber, you make a comfortable paycheck, and while finishing your meal, you start thinking about retirement. You desire to be financially secure and live without worrying about money, so after doing some research, you invest most of your savings into the S&P 500 and other index funds, because everyone says they're safe. Month after month, you watch your account grow and feel confident you're on the right path. Then, in early 2007, news of rising mortgage defaults and trouble in the housing market began to spread, but experts insist everything will be fine. By October, the market starts to slide. Every day you open your account and see thousands of dollars disappear. Panic sets in, but you remember what your books and broker told you which was to stay invested. So you hold. By late November 2008, the S&P 500 was down about half from its peak. You sit there wondering, what if there was a way to see the drawdown coming? What would the best way to do that be? Is it any better than readily accessible measures?
 
 In this project, I tested whether a Topological Data Analysis signal could flag financial drawdowns, using Wasserstein distance to measure the distance between the persistence diagrams of two adjacent 20 day windows, that value being the signal, and alerts fired when the signal was greater than a threshold of the rolling mean plus 2 standard deviations. I ran the test on data that spans from January 3rd, 2005 to October 30th, 2026, where drawdowns are defined as a pullback of at least 10% from the previous peak to the trough in the S&P 500 (^GSPC). Additionally, I assessed it against S&P 500 20 day Volatility, questioning if TDA shows any variation in evaluation results from volatility, because it is more complex and computationally heavier, so a signal that is harder to compute only earns its place if it does better. 
 
 Both signals were scored with the same alert rules on two measures, which are lead time, the number of days between the start of each drawdown and the first alert, and false alert days + false alert episodes, the alerts that fire outside any drawdown, and the 30 days leading up to it. Across 10 drawdowns (the two 2018 drawdowns are counted as one event) , TDA had 8 detections, while volatility had 7 detections. TDA’s median lead time was 1 day after, and the same goes for volatility. TDA with 220  versus volatility with 166 false alert days throughout the test, as well as 25 versus 11 False alert episodes. So detection and timing were similar, but TDA had more false alerts.
 
+## Topology Overview
 Topology is a branch of mathematics that studies the properties of shapes that remain unchanged under continuous deformation, like stretching, bending, and twisting. Topological Data Analysis applies Algebraic Topology theories and methodology to high dimensional datasets, asking if there is an underlying geometric shape to the data rather than looking at individual data points themselves, like traditional data analysis that boils data down into a handful of numbers and metrics. TDA was popularized in the Data Science field in the late 2000’s, with the development of Mapper Algorithm and persistent homology, and it is now frontier research in Data Science.
 
 My code adapted from Rai et al. (2024) [1] but is not around the same thesis. In their paper, they apply TDA to pointing out Extreme Events such as the 2008 financial crisis and the COVID-19 crash, and report the Wasserstein distance rising during those crashes, not evaluating lead time. They use TDA to look at multiple different data streams, four major indices per continent, other than just the S&P 500 to tell if and when an Extreme Event happens, and mark them. In my project, I test if a similar signal can alert before said drawdown starts, with lead time, using a makeup of the S&P 500 with 9  sector ETFs, rather than analyzing them to flag if they were an Extreme Event or not. I score its timing against volatility. Their threshold is μ+4σ, while the one I use is μ+2σ on a rolling 504 day lookback.
 
-## TDA Signal Pipeline
+## Methodology
 ![Pipeline](/Figures/Pipeline_.png)
 #### Fig. 1: TDA Signal generation pipeline
 
@@ -42,6 +45,7 @@ After the two signals I'm analyzing are established, and a way to identify when 
 
 Moving into comparison of the TDA signal to volatility, this is done by utilizing Spearman correlation.The Spearman correlation measures how two things move in the same order, without caring about the actual numerical values of the data. If my TDA signal is directly correlated to volatility it will be a positive 1, meaning if one goes up the other does, and vice versa.
 
+## Results
 ![Main Plots](/Figures/plots.png)
 #### Fig. 5: Graph 1 - S&P 500 (^GSPC) vs. Wasserstein Distance Values, Threshold, Events plotted. Graph 2 - S&P 500 20 Day Rolling Volatility, Threshold, Events plotted.
 
