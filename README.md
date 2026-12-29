@@ -1,5 +1,4 @@
-# TDA Drawdown Project
-#### View Code -> [Final Code](TDA_Crash_det_V6.ipynb)
+# TDA Drawdown Project - View Code: [Final Code](TDA_Crash_det_V6.ipynb)
 
 ## Intro 
 
