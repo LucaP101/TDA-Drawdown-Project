@@ -1,5 +1,5 @@
 # TDA Drawdown Project
-## View Code -> [Final Code](TDA_Crash_det_V6.ipynb)
+#### View Code -> [Final Code](TDA_Crash_det_V6.ipynb)
 
 It's 2006. You're 27, eating dinner at Gio's Italian Restaurant after another long Thursday at work. As a plumber, you make a comfortable paycheck, and while finishing your meal, you start thinking about retirement. You desire to be financially secure and live without worrying about money, so after doing some research, you invest most of your savings into the S&P 500 and other index funds, because everyone says they're safe. Month after month, you watch your account grow and feel confident you're on the right path. Then, in early 2007, news of rising mortgage defaults and trouble in the housing market began to spread, but experts insist everything will be fine. By October, the market starts to slide. Every day you open your account and see thousands of dollars disappear. Panic sets in, but you remember what your books and broker told you which was to stay invested. So you hold. By late November 2008, the S&P 500 was down about half from its peak. You sit there wondering, what if there was a way to see the drawdown coming? What would the best way to do that be? Is it any better than readily accessible measures?
 
